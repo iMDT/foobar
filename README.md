@@ -1,0 +1,2 @@
+# foobar
+Small test component.
