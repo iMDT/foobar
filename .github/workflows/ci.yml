@@ -1,0 +1,17 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-page:
+    name: Check page
+    runs-on: ${{ vars.CI_LIGHT_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check that the page exists
+        run: test -s index.html
